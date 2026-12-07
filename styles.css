@@ -14,6 +14,33 @@
   --white: #ffffff;
   --success: #137333;
   --error: #b3261e;
+
+  --bg-page: #ffffff;
+  --bg-tinted: #f6f8fb;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f6f8fb;
+  --bg-chip: #eaeff5;
+  --bg-header: rgba(255, 255, 255, 0.96);
+  --bg-hero-card: rgba(255, 255, 255, 0.98);
+  --bg-input: #ffffff;
+  --text-primary: #1f2e40;
+  --text-heading: #0f2744;
+  --text-muted: #4b5c72;
+  --text-link: #224f84;
+  --text-accent: #173a63;
+  --text-kicker: #b88116;
+  --border-color: #d7e0ea;
+  --border-hover: #224f84;
+  --btn-primary-bg: #0f2744;
+  --btn-primary-hover: #173a63;
+  --btn-primary-text: #ffffff;
+  --tag-admissions-bg: #fdf4e1;
+  --tag-admissions-text: #b88116;
+  --tag-academic-bg: #e6effa;
+  --tag-academic-text: #173a63;
+  --tag-events-bg: #e7f6ec;
+  --tag-events-text: #137333;
+
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
@@ -21,6 +48,40 @@
   --shadow-md: 0 12px 32px rgba(15, 39, 68, 0.1);
   --shadow-lg: 0 20px 50px rgba(9, 24, 43, 0.22);
   --max-width: 1200px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #0b1320;
+  --bg-tinted: #101b2d;
+  --bg-surface: #152238;
+  --bg-surface-alt: #182740;
+  --bg-chip: #1d304e;
+  --bg-header: rgba(11, 19, 32, 0.94);
+  --bg-hero-card: rgba(21, 34, 56, 0.96);
+  --bg-input: #0e1828;
+  --text-primary: #dce5f2;
+  --text-heading: #f3f7fd;
+  --text-muted: #9eb0c7;
+  --text-link: #8bb8f8;
+  --text-accent: #8bb8f8;
+  --text-kicker: #f0b94b;
+  --border-color: #253959;
+  --border-hover: #f0b94b;
+  --btn-primary-bg: #265996;
+  --btn-primary-hover: #316cb3;
+  --btn-primary-text: #ffffff;
+  --tag-admissions-bg: rgba(212, 155, 42, 0.18);
+  --tag-admissions-text: #f3c669;
+  --tag-academic-bg: rgba(92, 156, 245, 0.18);
+  --tag-academic-text: #97c2ff;
+  --tag-events-bg: rgba(52, 168, 83, 0.18);
+  --tag-events-text: #7ce098;
+  --success: #7ce098;
+  --error: #ff8a80;
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
 *,
@@ -36,10 +97,11 @@ html {
 body {
   margin: 0;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: var(--slate-800);
-  background: var(--white);
+  color: var(--text-primary);
+  background: var(--bg-page);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 
 h1,
@@ -47,7 +109,7 @@ h2,
 h3,
 h4 {
   margin: 0 0 0.65rem;
-  color: var(--navy-900);
+  color: var(--text-heading);
   line-height: 1.22;
 }
 
@@ -61,7 +123,7 @@ p {
 }
 
 a {
-  color: var(--navy-700);
+  color: var(--text-link);
   text-decoration: none;
 }
 
@@ -111,9 +173,10 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-header);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
 .header-inner {
@@ -122,6 +185,52 @@ a:hover {
   justify-content: space-between;
   gap: 1rem;
   min-height: 76px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-chip);
+  color: var(--text-heading);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.theme-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-icon-sun {
+  display: none;
+  color: var(--gold-500);
+}
+
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-icon-sun {
+  display: inline-flex;
 }
 
 .brand {
@@ -141,13 +250,13 @@ a:hover {
 }
 
 .brand-text strong {
-  color: var(--navy-900);
+  color: var(--text-heading);
   font-size: 1.04rem;
   letter-spacing: -0.01em;
 }
 
 .brand-text span {
-  color: var(--slate-600);
+  color: var(--text-muted);
   font-size: 0.78rem;
 }
 
@@ -158,7 +267,7 @@ a:hover {
 }
 
 .main-nav a {
-  color: var(--slate-800);
+  color: var(--text-primary);
   font-weight: 500;
   font-size: 0.92rem;
   transition: color 0.2s ease;
@@ -166,7 +275,7 @@ a:hover {
 
 .main-nav a:hover,
 .main-nav a.active {
-  color: var(--navy-700);
+  color: var(--text-link);
   text-decoration: none;
 }
 
@@ -175,16 +284,16 @@ a:hover {
   flex-direction: column;
   gap: 5px;
   padding: 8px;
-  border: 1px solid var(--slate-200);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
-  background: var(--white);
+  background: var(--bg-surface);
   cursor: pointer;
 }
 
 .menu-toggle span {
   width: 22px;
   height: 2px;
-  background: var(--navy-900);
+  background: var(--text-heading);
   display: block;
 }
 
@@ -220,12 +329,12 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--navy-900);
-  color: var(--white);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
 }
 
 .btn-primary:hover {
-  background: var(--navy-800);
+  background: var(--btn-primary-hover);
 }
 
 .btn-gold {
@@ -333,8 +442,8 @@ a:hover {
 }
 
 .hero-card {
-  background: rgba(255, 255, 255, 0.98);
-  color: var(--slate-800);
+  background: var(--bg-hero-card);
+  color: var(--text-primary);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
   box-shadow: var(--shadow-lg);
@@ -347,7 +456,7 @@ a:hover {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--gold-600);
+  color: var(--text-kicker);
   margin-bottom: 0.25rem;
 }
 
@@ -377,26 +486,26 @@ a:hover {
 
 .glance-list strong {
   display: block;
-  color: var(--navy-900);
+  color: var(--text-heading);
   font-size: 0.95rem;
 }
 
 .glance-list p {
   margin: 0.15rem 0 0;
   font-size: 0.85rem;
-  color: var(--slate-600);
+  color: var(--text-muted);
 }
 
 .hero-card-footer {
   margin-top: 1.35rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--slate-200);
+  border-top: 1px solid var(--border-color);
 }
 
 .text-link {
   font-weight: 600;
   font-size: 0.9rem;
-  color: var(--navy-800);
+  color: var(--text-accent);
 }
 
 /* Sections */
@@ -405,7 +514,7 @@ a:hover {
 }
 
 .section-tinted {
-  background: var(--slate-50);
+  background: var(--bg-tinted);
 }
 
 .section-dark {
@@ -442,7 +551,7 @@ a:hover {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--gold-600);
+  color: var(--text-kicker);
   margin-bottom: 0.4rem;
 }
 
@@ -455,7 +564,7 @@ a:hover {
 }
 
 .section-header p {
-  color: var(--slate-600);
+  color: var(--text-muted);
   margin-bottom: 0;
 }
 
@@ -465,11 +574,12 @@ a:hover {
 
 /* Cards */
 .card {
-  background: var(--white);
-  border: 1px solid var(--slate-200);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
+  transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
 /* About Grid */
@@ -496,9 +606,9 @@ a:hover {
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
-  background: var(--slate-100);
-  color: var(--navy-900);
-  border: 1px solid var(--slate-200);
+  background: var(--bg-chip);
+  color: var(--text-heading);
+  border: 1px solid var(--border-color);
 }
 
 .vision-mission-stack {
@@ -526,9 +636,9 @@ a:hover {
 .notice-btn {
   padding: 0.5rem 0.95rem;
   border-radius: 999px;
-  border: 1px solid var(--slate-200);
-  background: var(--white);
-  color: var(--slate-800);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
@@ -540,9 +650,9 @@ a:hover {
 .notice-btn.active,
 .filter-btn:hover,
 .notice-btn:hover {
-  background: var(--navy-900);
-  color: var(--white);
-  border-color: var(--navy-900);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
 }
 
 /* Departments */
@@ -561,7 +671,7 @@ a:hover {
 .dept-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
-  border-color: var(--navy-700);
+  border-color: var(--border-hover);
 }
 
 .dept-card[hidden] {
@@ -580,8 +690,8 @@ a:hover {
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--navy-800);
-  background: var(--slate-100);
+  color: var(--text-accent);
+  background: var(--bg-chip);
   padding: 0.25rem 0.6rem;
   border-radius: 6px;
 }
@@ -589,7 +699,7 @@ a:hover {
 .dept-level {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--gold-600);
+  color: var(--text-kicker);
 }
 
 .dept-card h3 {
@@ -598,7 +708,7 @@ a:hover {
 
 .dept-card p {
   font-size: 0.9rem;
-  color: var(--slate-600);
+  color: var(--text-muted);
   flex: 1;
 }
 
@@ -607,7 +717,7 @@ a:hover {
   background: none;
   border: none;
   padding: 0;
-  color: var(--navy-800);
+  color: var(--text-accent);
   font-family: inherit;
   font-weight: 700;
   font-size: 0.88rem;
@@ -615,7 +725,7 @@ a:hover {
 }
 
 .dept-link:hover {
-  color: var(--gold-600);
+  color: var(--text-kicker);
 }
 
 /* Admissions */
@@ -638,8 +748,8 @@ a:hover {
   align-items: flex-start;
   padding: 1.15rem;
   border-radius: var(--radius-md);
-  background: var(--slate-50);
-  border: 1px solid var(--slate-200);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
 }
 
 .step-num {
@@ -663,16 +773,16 @@ a:hover {
 .pathway-item p {
   margin: 0;
   font-size: 0.9rem;
-  color: var(--slate-600);
+  color: var(--text-muted);
 }
 
 .enquiry-box {
-  border-top: 4px solid var(--navy-900);
+  border-top: 4px solid var(--gold-500);
   box-shadow: var(--shadow-md);
 }
 
 .muted-text {
-  color: var(--slate-600);
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
@@ -695,25 +805,25 @@ a:hover {
 .form-row label {
   font-size: 0.83rem;
   font-weight: 600;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 
 .form-row input,
 .form-row select {
   width: 100%;
   padding: 0.68rem 0.8rem;
-  border: 1px solid var(--slate-200);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   font-family: inherit;
   font-size: 0.92rem;
-  color: var(--slate-800);
-  background: var(--white);
+  color: var(--text-primary);
+  background: var(--bg-input);
 }
 
 .form-row input:focus,
 .form-row select:focus {
-  outline: 2px solid rgba(34, 79, 132, 0.25);
-  border-color: var(--navy-700);
+  outline: 2px solid rgba(139, 184, 248, 0.28);
+  border-color: var(--border-hover);
 }
 
 .form-feedback {
@@ -816,7 +926,7 @@ a:hover {
 
 .facility-card p {
   margin: 0;
-  color: var(--slate-600);
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
@@ -843,18 +953,18 @@ a:hover {
 }
 
 .tag-admissions {
-  background: var(--gold-100);
-  color: var(--gold-600);
+  background: var(--tag-admissions-bg);
+  color: var(--tag-admissions-text);
 }
 
 .tag-academic {
-  background: #e6effa;
-  color: var(--navy-800);
+  background: var(--tag-academic-bg);
+  color: var(--tag-academic-text);
 }
 
 .tag-events {
-  background: #e7f6ec;
-  color: var(--success);
+  background: var(--tag-events-bg);
+  color: var(--tag-events-text);
 }
 
 .notice-card h3 {
@@ -863,13 +973,13 @@ a:hover {
 
 .notice-card p {
   font-size: 0.9rem;
-  color: var(--slate-600);
+  color: var(--text-muted);
 }
 
 .notice-meta {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--navy-700);
+  color: var(--text-link);
 }
 
 /* Contact */
@@ -889,20 +999,20 @@ a:hover {
 .contact-item {
   padding: 1rem 1.2rem;
   border-radius: var(--radius-md);
-  background: var(--slate-50);
-  border: 1px solid var(--slate-200);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
 }
 
 .contact-item strong {
   display: block;
-  color: var(--navy-900);
+  color: var(--text-heading);
   font-size: 0.88rem;
   margin-bottom: 0.2rem;
 }
 
 .contact-item p {
   margin: 0;
-  color: var(--slate-600);
+  color: var(--text-muted);
   font-size: 0.92rem;
 }
 
@@ -1015,7 +1125,9 @@ a:hover {
   width: min(100%, 560px);
   max-height: 90vh;
   overflow-y: auto;
-  background: var(--white);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 2rem;
   box-shadow: var(--shadow-lg);
@@ -1028,16 +1140,16 @@ a:hover {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid var(--slate-200);
-  background: var(--white);
+  border: 1px solid var(--border-color);
+  background: var(--bg-chip);
   font-size: 1.3rem;
   line-height: 1;
   cursor: pointer;
-  color: var(--slate-800);
+  color: var(--text-heading);
 }
 
 .modal-lead {
-  color: var(--slate-600);
+  color: var(--text-muted);
 }
 
 .modal-section {
@@ -1052,7 +1164,7 @@ a:hover {
 .modal-list {
   margin: 0;
   padding-left: 1.2rem;
-  color: var(--slate-600);
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
@@ -1089,8 +1201,8 @@ a:hover {
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--white);
-    border-bottom: 1px solid var(--slate-200);
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
     padding: 1rem 1.5rem 1.5rem;
     flex-direction: column;
     align-items: flex-start;
